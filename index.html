@@ -5,77 +5,105 @@
 <title>Sendit – send files between phone and PC</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Sendit sends files between your phone and PC straight from the browser. No cable, no account, no upload to a server.">
-<meta name="theme-color" content="#3347FF">
+<meta name="theme-color" content="#0A2A66">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0E1330;--cobalt:#3347FF;--mist:#EEF1FF;--coral:#FF6B4A;--white:#fff;--line:#D9DEFA;color-scheme:light}
+:root{--navy:#0A2A66;--blue:#1E5FD8;--tint:#EAF1FF;--orange:#FF7A1A;--orange-d:#E8670A;--ink:#12203A;--gray:#5B6B88;--line:#DCE5F5;--white:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{font-family:"Bricolage Grotesque",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cobalt);color:var(--ink);display:flex;flex-direction:column;min-height:100vh;padding-top:env(safe-area-inset-top,0)}
-.top{color:#fff;padding:28px 24px 32px;max-width:560px;width:100%;margin:0 auto}
-.mark{font-weight:800;font-size:44px;letter-spacing:-.04em;line-height:1}
-.top p{margin-top:10px;font-size:17px;line-height:1.4;max-width:30ch;opacity:.92}
-main{flex:1;background:var(--white);border-radius:28px 28px 0 0;padding:28px 24px calc(32px + env(safe-area-inset-bottom,0));width:100%;max-width:560px;margin:0 auto}
-section[hidden]{display:none}
-h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
-.hint{color:#4a5173;font-size:15px;line-height:1.45}
-button,.btn{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:14px;padding:15px 20px;cursor:pointer;width:100%;display:block;text-align:center}
-.primary{background:var(--ink);color:#fff}
-.accent{background:var(--coral);color:#fff}
-.ghost{background:var(--mist);color:var(--ink)}
-button:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-button:active{transform:scale(.985)}
-.gap{height:14px}.or{text-align:center;color:#7a82a6;margin:18px 0;font-size:15px}
-input.code{font:inherit;font-size:28px;font-weight:800;letter-spacing:.3em;text-align:center;text-transform:uppercase;width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;color:var(--ink)}
+body{font-family:"Manrope",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#F4F7FD;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(160deg,var(--navy) 0%,#123F8F 100%);color:#fff;padding:env(safe-area-inset-top,0) 24px 84px}
+.nav{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:18px 0}
+.nav img{width:36px;height:36px;border-radius:9px}
+.nav b{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.hero-in{max-width:920px;margin:18px auto 0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.03em;max-width:18ch}
+.hero p{margin-top:14px;font-size:17px;line-height:1.5;max-width:46ch;color:#D3E1FF}
+.wrap{flex:1;width:100%;max-width:920px;margin:-52px auto 0;padding:0 20px 28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 10px 30px rgba(10,42,102,.10)}
+section[hidden]{display:none!important}
+.grid{display:grid;gap:20px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr;gap:28px}.card{padding:32px}}
+.pane h2{font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.pane .hint{margin-bottom:18px}
+.pane+.pane{border-top:1px solid var(--line);padding-top:20px}
+@media(min-width:720px){.pane+.pane{border-top:0;border-left:1px solid var(--line);padding:0 0 0 28px}}
+.hint{color:var(--gray);font-size:15px;line-height:1.5}
+button,.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:11px;padding:14px 20px;cursor:pointer;width:100%;display:block;text-align:center;transition:background .15s,transform .05s}
+.accent{background:var(--orange);color:#fff}.accent:hover{background:var(--orange-d)}
+.primary{background:var(--blue);color:#fff}.primary:hover{background:#174FB8}
+.ghost{background:var(--tint);color:var(--navy)}.ghost:hover{background:#DCE8FF}
+button:active{transform:scale(.99)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+input.code{font:inherit;font-size:26px;font-weight:800;letter-spacing:.32em;text-align:center;text-transform:uppercase;width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px;margin-bottom:12px;color:var(--navy);background:#fff}
+input.code::placeholder{color:#B5C1DA}
+input.code:focus{border-color:var(--blue)}
+.gap{height:14px}
+.err{color:#C0392B;font-size:14px;margin-top:12px;min-height:1.2em}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--gray);font-size:14px}
+.steps span{flex:1 1 200px;display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.steps i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font:800 12px/22px "Manrope",sans-serif;text-align:center}
+.center{max-width:460px;margin:0 auto}
 .tiles{display:flex;gap:8px;margin:18px 0}
-.tiles span{flex:1;background:var(--mist);border-radius:12px;padding:14px 0;text-align:center;font-size:32px;font-weight:800}
-.qr{display:flex;justify-content:center;padding:16px;border:2px dashed var(--line);border-radius:18px;margin:8px 0 16px}
-.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:var(--mist);padding:8px 14px;border-radius:99px;margin-bottom:18px}
-.dot{width:10px;height:10px;border-radius:50%;background:#1DB954}
-.drop{border:2px dashed var(--cobalt);border-radius:18px;padding:26px 16px;text-align:center;background:var(--mist);transition:background .15s}
-.drop.over{background:#dbe1ff}
-.drop p{margin-bottom:14px;color:#4a5173}
-.list{margin-top:22px;display:grid;gap:10px}
-.row{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tiles span{flex:1;background:var(--tint);color:var(--navy);border-bottom:3px solid var(--orange);border-radius:10px;padding:14px 0 11px;text-align:center;font-size:30px;font-weight:800}
+.qr{display:flex;justify-content:center;padding:16px;border:1px solid var(--line);border-radius:14px;margin:6px 0 16px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:#E8F7EE;color:#12703A;padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.dot{width:9px;height:9px;border-radius:50%;background:#1DB954}
+.drop{border:2px dashed #9DB8EE;border-radius:14px;padding:30px 16px;text-align:center;background:#F7FAFF;transition:background .15s,border-color .15s}
+.drop.over{background:var(--tint);border-color:var(--orange)}
+.drop p{margin-bottom:14px;color:var(--gray);font-size:15px}
+.drop button{max-width:240px;margin:0 auto}
+.list{margin-top:20px;display:grid;gap:10px}
+.row{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
 .row .t{display:flex;justify-content:space-between;gap:10px;font-size:15px}
-.row .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .s{color:#7a82a6;white-space:nowrap}
-.bar{height:6px;border-radius:9px;background:var(--mist);margin:9px 0 6px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--cobalt);transition:width .1s}
-.row .m{font-size:14px;color:#4a5173;display:flex;justify-content:space-between}
-.row a{color:var(--cobalt);font-weight:700}
-.err{color:#b3261e;font-size:15px;margin-top:10px;min-height:1.2em}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.row .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .s{color:var(--gray);white-space:nowrap}
+.bar{height:6px;border-radius:9px;background:var(--tint);margin:9px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));transition:width .1s}
+.row .m{font-size:14px;color:var(--gray);display:flex;justify-content:space-between}
+.row a{color:var(--orange-d);font-weight:800;text-decoration:none}
+.foot{text-align:center;color:var(--gray);font-size:13px;padding:0 20px calc(24px + env(safe-area-inset-bottom,0))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="mark">Sendit</div>
-  <p>Send files between your phone and PC. No cable, no account.</p>
+<header class="hero">
+  <div class="nav"><img src="icon-192.png" alt=""><b>Sendit</b></div>
+  <div class="hero-in">
+    <h1>Send files between your phone and PC.</h1>
+    <p>Fast and private. No cable, no account. Files go directly between your devices.</p>
+  </div>
 </header>
-<main>
+<div class="wrap"><div class="card">
   <section id="home">
-    <h2>On your PC</h2>
-    <p class="hint">Get a code and a QR to connect your phone.</p>
-    <div class="gap"></div>
-    <button class="primary" id="host">Show my code</button>
-    <div class="or">or, if you already have a code</div>
-    <input class="code" id="codeIn" maxlength="6" placeholder="ABC123" inputmode="text" autocomplete="off" autocapitalize="characters" aria-label="Connection code">
-    <button class="ghost" id="join">Connect</button>
+    <div class="grid">
+      <div class="pane">
+        <h2>Start on your PC</h2>
+        <p class="hint">Get a code and QR to connect your phone.</p>
+        <button class="accent" id="host">Show my code</button>
+      </div>
+      <div class="pane">
+        <h2>Join with a code</h2>
+        <p class="hint">Enter the 6-character code from the other device.</p>
+        <input class="code" id="codeIn" maxlength="6" placeholder="ABC123" inputmode="text" autocomplete="off" autocapitalize="characters" aria-label="Connection code">
+        <button class="primary" id="join">Connect</button>
+      </div>
+    </div>
     <div class="err" id="err" role="alert"></div>
-    <div class="gap"></div>
-    <button class="accent" id="install" hidden>Install Sendit on this device</button>
-    <p class="hint" id="iosHint" hidden>To install on iPhone: tap the Share button in Safari, then choose Add to Home Screen.</p>
+    <div class="steps">
+      <span><i>1</i>Show the code on your PC</span>
+      <span><i>2</i>Scan the QR or enter the code on your phone</span>
+      <span><i>3</i>Drop files to send them</span>
+    </div>
   </section>
 
-  <section id="wait" hidden>
-    <h2>Connect your phone</h2>
-    <p class="hint">Scan the QR with your phone camera, or open this site on your phone and type the code.</p>
+  <section id="wait" class="center" hidden>
+    <h2 style="font-size:20px;font-weight:800">Connect your phone</h2>
+    <p class="hint" style="margin-top:6px">Scan the QR with your phone camera, or open this site on your phone and enter the code.</p>
     <div class="tiles" id="tiles"></div>
     <div class="qr"><div id="qr"></div></div>
     <p class="hint" id="waitMsg">Waiting for your phone…</p>
@@ -83,7 +111,7 @@ input.code{font:inherit;font-size:28px;font-weight:800;letter-spacing:.3em;text-
     <button class="ghost" onclick="location.href=location.pathname">Cancel</button>
   </section>
 
-  <section id="live" hidden>
+  <section id="live" class="center" hidden>
     <div class="status"><span class="dot"></span><span id="peerName">Connected</span></div>
     <div class="drop" id="drop">
       <p>Drop files here, or pick them from this device.</p>
@@ -94,7 +122,8 @@ input.code{font:inherit;font-size:28px;font-weight:800;letter-spacing:.3em;text-
     <div class="gap"></div>
     <button class="ghost" id="leave">Disconnect</button>
   </section>
-</main>
+</div></div>
+<p class="foot">Files are sent directly between your devices. Nothing is stored on a server.</p>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -111,14 +140,28 @@ const setErr = t => $('#err').textContent = t || '';
 
 async function keepAwake(){ try{ lock = await navigator.wakeLock.request('screen'); }catch(e){} }
 
-function startHost(){
+const FALLBACK_ICE = [{urls:'stun:stun.l.google.com:19302'},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}];
+let iceCache;
+async function peerOpts(){
+  if (!iceCache) {
+    iceCache = FALLBACK_ICE;
+    try {
+      const c = new AbortController(), t = setTimeout(() => c.abort(), 4000);
+      const r = await fetch('/.netlify/functions/ice', {signal:c.signal}); clearTimeout(t);
+      if (r.ok) { const d = await r.json(); if (Array.isArray(d) && d.length) iceCache = [...d, ...FALLBACK_ICE]; }
+    } catch(e) {}
+  }
+  return {config:{iceServers:iceCache}};
+}
+
+async function startHost(){
   role = 'host';
   const code = genCode();
-  peer = new Peer('sendit-' + code);
+  peer = new Peer('sendit-' + code, await peerOpts());
   peer.on('open', () => {
     $('#tiles').innerHTML = code.split('').map(c => '<span>'+c+'</span>').join('');
     $('#qr').innerHTML = '';
-    new QRCode($('#qr'), {text: location.origin + location.pathname + '?join=' + code, width:176, height:176, colorDark:'#0E1330', colorLight:'#ffffff'});
+    new QRCode($('#qr'), {text: location.origin + location.pathname + '?join=' + code, width:176, height:176, colorDark:'#0A2A66', colorLight:'#ffffff'});
     show('wait');
   });
   peer.on('connection', c => setup(c));
@@ -128,12 +171,12 @@ function startHost(){
   });
 }
 
-function startJoin(code){
+async function startJoin(code){
   code = (code || '').trim().toUpperCase();
   if (code.length !== 6) { setErr('Enter the 6-character code.'); return; }
   setErr(''); role = 'guest';
   $('#join').textContent = 'Connecting…';
-  peer = new Peer();
+  peer = new Peer(undefined, await peerOpts());
   peer.on('open', () => setup(peer.connect('sendit-' + code, {reliable:true, serialization:'raw'})));
   peer.on('error', e => {
     $('#join').textContent = 'Connect'; show('home');
@@ -206,12 +249,6 @@ drop.addEventListener('drop', e => sendAll([...e.dataTransfer.files]));
 
 const j = new URLSearchParams(location.search).get('join');
 if (j) { $('#codeIn').value = j; startJoin(j); }
-let deferred;
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = false; });
-$('#install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').hidden = true; };
-window.addEventListener('appinstalled', () => { $('#install').hidden = true; });
-const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('#iosHint').hidden = false;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
