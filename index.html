@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sendit – send files between phone and PC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sendit sends files between your phone and PC straight from the browser. No cable, no account, no upload to a server.">
+<meta name="theme-color" content="#3347FF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1330;--cobalt:#3347FF;--mist:#EEF1FF;--coral:#FF6B4A;--white:#fff;--line:#D9DEFA;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Bricolage Grotesque",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cobalt);color:var(--ink);display:flex;flex-direction:column;min-height:100vh;padding-top:env(safe-area-inset-top,0)}
+.top{color:#fff;padding:28px 24px 32px;max-width:560px;width:100%;margin:0 auto}
+.mark{font-weight:800;font-size:44px;letter-spacing:-.04em;line-height:1}
+.top p{margin-top:10px;font-size:17px;line-height:1.4;max-width:30ch;opacity:.92}
+main{flex:1;background:var(--white);border-radius:28px 28px 0 0;padding:28px 24px calc(32px + env(safe-area-inset-bottom,0));width:100%;max-width:560px;margin:0 auto}
+section[hidden]{display:none}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.hint{color:#4a5173;font-size:15px;line-height:1.45}
+button,.btn{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:14px;padding:15px 20px;cursor:pointer;width:100%;display:block;text-align:center}
+.primary{background:var(--ink);color:#fff}
+.accent{background:var(--coral);color:#fff}
+.ghost{background:var(--mist);color:var(--ink)}
+button:focus-visible,input:focus-visible,.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button:active{transform:scale(.985)}
+.gap{height:14px}.or{text-align:center;color:#7a82a6;margin:18px 0;font-size:15px}
+input.code{font:inherit;font-size:28px;font-weight:800;letter-spacing:.3em;text-align:center;text-transform:uppercase;width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;color:var(--ink)}
+.tiles{display:flex;gap:8px;margin:18px 0}
+.tiles span{flex:1;background:var(--mist);border-radius:12px;padding:14px 0;text-align:center;font-size:32px;font-weight:800}
+.qr{display:flex;justify-content:center;padding:16px;border:2px dashed var(--line);border-radius:18px;margin:8px 0 16px}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:var(--mist);padding:8px 14px;border-radius:99px;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#1DB954}
+.drop{border:2px dashed var(--cobalt);border-radius:18px;padding:26px 16px;text-align:center;background:var(--mist);transition:background .15s}
+.drop.over{background:#dbe1ff}
+.drop p{margin-bottom:14px;color:#4a5173}
+.list{margin-top:22px;display:grid;gap:10px}
+.row{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.row .t{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.row .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .s{color:#7a82a6;white-space:nowrap}
+.bar{height:6px;border-radius:9px;background:var(--mist);margin:9px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--cobalt);transition:width .1s}
+.row .m{font-size:14px;color:#4a5173;display:flex;justify-content:space-between}
+.row a{color:var(--cobalt);font-weight:700}
+.err{color:#b3261e;font-size:15px;margin-top:10px;min-height:1.2em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark">Sendit</div>
+  <p>Send files between your phone and PC. No cable, no account.</p>
+</header>
+<main>
+  <section id="home">
+    <h2>On your PC</h2>
+    <p class="hint">Get a code and a QR to connect your phone.</p>
+    <div class="gap"></div>
+    <button class="primary" id="host">Show my code</button>
+    <div class="or">or, if you already have a code</div>
+    <input class="code" id="codeIn" maxlength="6" placeholder="ABC123" inputmode="text" autocomplete="off" autocapitalize="characters" aria-label="Connection code">
+    <button class="ghost" id="join">Connect</button>
+    <div class="err" id="err" role="alert"></div>
+    <div class="gap"></div>
+    <button class="accent" id="install" hidden>Install Sendit on this device</button>
+    <p class="hint" id="iosHint" hidden>To install on iPhone: tap the Share button in Safari, then choose Add to Home Screen.</p>
+  </section>
+
+  <section id="wait" hidden>
+    <h2>Connect your phone</h2>
+    <p class="hint">Scan the QR with your phone camera, or open this site on your phone and type the code.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="qr"><div id="qr"></div></div>
+    <p class="hint" id="waitMsg">Waiting for your phone…</p>
+    <div class="gap"></div>
+    <button class="ghost" onclick="location.href=location.pathname">Cancel</button>
+  </section>
+
+  <section id="live" hidden>
+    <div class="status"><span class="dot"></span><span id="peerName">Connected</span></div>
+    <div class="drop" id="drop">
+      <p>Drop files here, or pick them from this device.</p>
+      <button class="accent" id="pick">Choose files</button>
+      <input type="file" id="file" multiple hidden>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="gap"></div>
+    <button class="ghost" id="leave">Disconnect</button>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const show = id => ['home','wait','live'].forEach(x => $('#'+x).hidden = x !== id);
+const CH = 64 * 1024;
+const ALPHA = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+let peer, conn, role, cur = null, lock = null;
+
+const genCode = () => Array.from({length:6}, () => ALPHA[Math.random()*ALPHA.length|0]).join('');
+const fmt = b => b < 1024 ? b+' B' : b < 1048576 ? (b/1024).toFixed(0)+' KB' : b < 1073741824 ? (b/1048576).toFixed(1)+' MB' : (b/1073741824).toFixed(2)+' GB';
+const setErr = t => $('#err').textContent = t || '';
+
+async function keepAwake(){ try{ lock = await navigator.wakeLock.request('screen'); }catch(e){} }
+
+function startHost(){
+  role = 'host';
+  const code = genCode();
+  peer = new Peer('sendit-' + code);
+  peer.on('open', () => {
+    $('#tiles').innerHTML = code.split('').map(c => '<span>'+c+'</span>').join('');
+    $('#qr').innerHTML = '';
+    new QRCode($('#qr'), {text: location.origin + location.pathname + '?join=' + code, width:176, height:176, colorDark:'#0E1330', colorLight:'#ffffff'});
+    show('wait');
+  });
+  peer.on('connection', c => setup(c));
+  peer.on('error', e => {
+    if (e.type === 'unavailable-id') { peer.destroy(); startHost(); }
+    else { show('home'); setErr('Could not start. Check your internet and try again.'); }
+  });
+}
+
+function startJoin(code){
+  code = (code || '').trim().toUpperCase();
+  if (code.length !== 6) { setErr('Enter the 6-character code.'); return; }
+  setErr(''); role = 'guest';
+  $('#join').textContent = 'Connecting…';
+  peer = new Peer();
+  peer.on('open', () => setup(peer.connect('sendit-' + code, {reliable:true, serialization:'raw'})));
+  peer.on('error', e => {
+    $('#join').textContent = 'Connect'; show('home');
+    setErr(e.type === 'peer-unavailable' ? 'Code not found. Check it and try again.' : 'Could not connect. Check your internet and try again.');
+  });
+}
+
+function setup(c){
+  conn = c;
+  c.on('open', () => {
+    $('#peerName').textContent = role === 'host' ? 'Phone connected' : 'PC connected';
+    show('live'); keepAwake();
+    history.replaceState(null, '', location.pathname);
+  });
+  c.on('data', onData);
+  c.on('close', () => { show('home'); setErr('The other device disconnected.'); $('#join').textContent = 'Connect'; });
+}
+
+function addRow(name, size, dir){
+  const el = document.createElement('div'); el.className = 'row';
+  el.innerHTML = '<div class="t"><span class="n"></span><span class="s">'+fmt(size)+'</span></div><div class="bar"><i></i></div><div class="m"><span>'+(dir==='out'?'Sending':'Receiving')+'</span><span class="pct">0%</span></div>';
+  el.querySelector('.n').textContent = name;
+  $('#list').prepend(el);
+  return {
+    set(p){ el.querySelector('i').style.width = (p*100)+'%'; el.querySelector('.pct').textContent = Math.round(p*100)+'%'; },
+    done(msg){ el.querySelector('i').style.width = '100%'; el.querySelector('.m').innerHTML = '<span>'+msg+'</span><span></span>'; },
+    save(blob, fname){
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.textContent = 'Save file';
+      el.querySelector('i').style.width = '100%';
+      const m = el.querySelector('.m'); m.innerHTML = '<span>Received</span>'; m.appendChild(a);
+    }
+  };
+}
+
+function onData(d){
+  if (typeof d === 'string') {
+    const m = JSON.parse(d);
+    if (m.t === 'meta') cur = {m, parts:[], got:0, row:addRow(m.name, m.size, 'in')};
+    else if (m.t === 'end' && cur) { cur.row.save(new Blob(cur.parts, {type:cur.m.type}), cur.m.name); cur = null; }
+  } else if (cur) {
+    cur.parts.push(d); cur.got += d.byteLength; cur.row.set(cur.got / cur.m.size);
+  }
+}
+
+async function sendFile(f){
+  const row = addRow(f.name, f.size, 'out');
+  conn.send(JSON.stringify({t:'meta', name:f.name, size:f.size, type:f.type}));
+  let off = 0;
+  while (off < f.size) {
+    if (conn.dataChannel.bufferedAmount > 4*1024*1024) { await new Promise(r => setTimeout(r, 30)); continue; }
+    const buf = await f.slice(off, off + CH).arrayBuffer();
+    conn.send(buf); off += buf.byteLength; row.set(off / f.size);
+  }
+  conn.send(JSON.stringify({t:'end'}));
+  row.done('Sent');
+}
+
+async function sendAll(files){ for (const f of files) await sendFile(f); }
+
+$('#host').onclick = startHost;
+$('#join').onclick = () => startJoin($('#codeIn').value);
+$('#codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') startJoin(e.target.value); });
+$('#pick').onclick = () => $('#file').click();
+$('#file').onchange = e => { sendAll([...e.target.files]); e.target.value = ''; };
+$('#leave').onclick = () => location.href = location.pathname;
+const drop = $('#drop');
+['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => sendAll([...e.dataTransfer.files]));
+
+const j = new URLSearchParams(location.search).get('join');
+if (j) { $('#codeIn').value = j; startJoin(j); }
+let deferred;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#install').hidden = false; });
+$('#install').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').hidden = true; };
+window.addEventListener('appinstalled', () => { $('#install').hidden = true; });
+const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $('#iosHint').hidden = false;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
